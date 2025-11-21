@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DHIQI - Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="component/navbar/navbar.css">
+</head>
+<body>
+
+    <div class="card-container">
+        
+        <div class="content-image-area">
+            <img src="component/image/fotoku.png" alt="Foto Profil" class="full-bg-img">
+            <div class="text-overlay">
+                <h1 class="profile-name">M. ASYI DHIQI</h1>
+                <p class="profile-role">Proggrammer</p>
+            </div>
+        </div>
+        
+        <div class="content-blue scrollable-content">
+            
+            <div class="transition-overlay"></div>
+            <div class="page-header">
+                <h2>Portfolio</h2>
+                <p>Koleksi sertifikasi profesional dan hasil karya terbaik saya.</p>
+            </div>
+
+            <div class="portfolio-section">
+                <h3 class="section-label"><i class="bi bi-award-fill"></i> Sertifikasi Resmi</h3>
+                
+                <div class="gallery-grid">
+                    
+                    <div class="gallery-item">
+                        <img src="https://placehold.co/600x450/007bff/fff?text=MTCNA" alt="Cert 1" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-text">
+                                <span class="cat-tag">Networking</span>
+                                <h4>MTCNA MikroTik</h4>
+                            </div>
+                            <div class="overlay-icon"><i class="bi bi-arrow-up-right"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://placehold.co/600x450/dc3545/fff?text=AWS" alt="Cert 2" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-text">
+                                <span class="cat-tag">Cloud Computing</span>
+                                <h4>AWS Practitioner</h4>
+                            </div>
+                            <div class="overlay-icon"><i class="bi bi-arrow-up-right"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://placehold.co/600x450/20c997/fff?text=Cisco" alt="Cert 3" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-text">
+                                <span class="cat-tag">Network Security</span>
+                                <h4>CCNA Cisco</h4>
+                            </div>
+                            <div class="overlay-icon"><i class="bi bi-arrow-up-right"></i></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="portfolio-section" style="margin-top: 40px;">
+                <h3 class="section-label"><i class="bi bi-laptop"></i> Project Showcase</h3>
+                
+                <div class="gallery-grid">
+                    
+                    <div class="gallery-item">
+                        <img src="https://placehold.co/600x450/6610f2/fff?text=Web+Sekolah" alt="Project 1" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-text">
+                                <span class="cat-tag">Web Development</span>
+                                <h4>Website Sekolah</h4>
+                            </div>
+                            <div class="overlay-icon"><i class="bi bi-code-slash"></i></div>
+                        </div>
+                    </div>
+
+                    <div class="gallery-item">
+                        <img src="https://placehold.co/600x450/fd7e14/fff?text=Topologi" alt="Project 2" loading="lazy">
+                        <div class="gallery-overlay">
+                            <div class="overlay-text">
+                                <span class="cat-tag">Network Design</span>
+                                <h4>Topologi WAN Kantor</h4>
+                            </div>
+                            <div class="overlay-icon"><i class="bi bi-diagram-3"></i></div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+<div id="imageModal" class="image-modal">
+        <span class="close-btn">&times;</span>
+        <img class="modal-content" id="fullImage">
+        <div id="captionText"></div>
+    </div>
+
+    <div id="navbar-placeholder"></div>
+    <script src="main.js"></script>
+
+</body>
+</html>

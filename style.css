@@ -1,0 +1,1045 @@
+/* =========================================
+   FILE: style.css
+   Mengatur Layout Utama & Kartu Profil
+   ========================================= */
+
+/* --- Reset Dasar --- */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    /* GANTI URL DI BAWAH dengan path gambar Anda sendiri, misal: url('../image/bg-body.jpg') */
+    background: 
+    /* linear-gradient(rgba(0, 0, 0, 0.75), rgba(0, 0, 0, 0.75)),  */
+    url('component/image/bg.jpg');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: cover;
+    background-attachment: fixed;
+    /* ------------------------- */
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+/* --- Layout Kartu --- */
+.card-container {
+    display: flex;
+    width: 100%;
+    max-width: 1150px;
+    height: 570px;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); 
+    overflow: hidden;
+    margin-bottom: 40px;
+    
+    /* PENTING: Pastikan posisi stabil */
+    position: relative;
+    z-index: 1;
+    
+    /* HAPUS animasi apapun di sini jika ada (misal: animation: fadeInUp...) */
+    transform: none !important; 
+    opacity: 1 !important;
+}
+
+/* --- Bagian Kiri (Gambar - STATIS/DIAM) --- */
+.content-image-area {
+    flex: 0 0 30%;
+    position: relative;
+    background-color: #ffffff;
+    
+    /* KUNCI AGAR TIDAK BERGERAK: */
+    z-index: 10; /* Pastikan di atas konten kanan yang bergerak */
+    transform: none !important; /* Matikan transformasi apapun */
+    transition: none !important; /* Matikan transisi */
+}
+
+.full-bg-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.text-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 40px 20px 30px 20px;
+    background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 60%, transparent 100%);
+    color: white;
+    text-align: center;
+}
+
+.profile-name {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+}
+
+.profile-role {
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.9;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* --- Bagian Kanan (Biru - ANIMASI BERGERAK) --- */
+.content-blue {
+    flex: 1;
+    background-color: #001089; 
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+    color: white;
+    position: relative;
+    z-index: 1; /* Di bawah layer foto */
+    
+    /* Animasi Slide Hanya di Sini */
+    animation: slideInRight 0.6s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+    opacity: 0;
+}
+
+.content-blue h2 {
+    margin-bottom: 15px;
+    font-weight: 600;
+}
+
+.content-blue p {
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+/* Header Halaman */
+.page-header {
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    padding-bottom: 20px;
+    margin-bottom: 30px;
+    width: 100%;
+}
+
+.page-header h2 {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+/* --- Scrollable Content --- */
+.scrollable-content {
+    justify-content: flex-start;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255,255,255,0.4) rgba(0,0,0,0.1);
+}
+
+/* Webkit Scrollbar */
+.scrollable-content::-webkit-scrollbar { width: 8px; }
+.scrollable-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.1); }
+.scrollable-content::-webkit-scrollbar-thumb { background-color: rgba(255,255,255,0.4); border-radius: 4px; }
+
+
+/* =========================================
+   DEFINISI ANIMASI TRANSISI
+   ========================================= */
+
+@keyframes slideInRight {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideOutRight {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-40px); }
+}
+
+/* Class Trigger Animasi Keluar (via JS) */
+.page-exit .content-blue {
+    animation: slideOutRight 0.4s ease-in forwards;
+}
+
+/* =========================================
+   STYLE KHUSUS HOME / PROFIL
+   ========================================= */
+
+/* Teks Bio */
+.profile-bio p {
+    font-size: 15px;
+    line-height: 1.7;
+    opacity: 0.9;
+    margin-bottom: 15px;
+}
+
+/* --- Baris Statistik (Kotak-kotak angka) --- */
+.stats-row {
+    display: flex;
+    gap: 15px;
+    margin: 30px 0;
+    padding: 20px 0;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.stat-item {
+    flex: 1;
+    background: rgba(255,255,255,0.05);
+    padding: 15px 10px;
+    border-radius: 10px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.05);
+    transition: 0.3s;
+}
+
+.stat-item:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-3px);
+}
+
+.stat-num {
+    display: block;
+    font-size: 24px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 5px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.3);
+}
+
+.stat-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+}
+
+/* --- Tombol Aksi --- */
+.action-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 10px;
+}
+
+.btn-primary, .btn-outline {
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+/* Tombol Outline (Hubungi Saya) */
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 2px solid rgba(255,255,255,0.3);
+}
+
+.btn-outline:hover {
+    border-color: white;
+    background: rgba(255,255,255,0.1);
+    transform: translateY(-3px);
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .action-buttons {
+        flex-direction: column; /* Tombol jadi atas bawah di HP */
+        width: 100%;
+    }
+    .btn-primary, .btn-outline {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* =========================================
+   UPDATE: STYLE EXPERIENCE (MODERN TIMELINE)
+   ========================================= */
+
+.timeline-wrapper {
+    position: relative;
+    padding-left: 20px;
+    /* Garis Vertikal Utama */
+    border-left: 2px solid rgba(255, 255, 255, 0.15);
+    margin-left: 15px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 40px;
+    padding-left: 30px; /* Jarak dari garis ke kartu */
+}
+
+/* --- Marker Icon (Bulatan di Garis) --- */
+.timeline-marker {
+    position: absolute;
+    left: -36px; /* Posisi pas di tengah garis */
+    top: 0;
+    width: 34px;
+    height: 34px;
+    background: #4a86b0; /* Warna dasar biru */
+    border: 4px solid #3a6d8f; /* Border lebih gelap */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    color: white;
+    z-index: 2;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.1); /* Efek ring luar */
+}
+
+/* Efek saat Hover Item: Marker Menyala */
+.timeline-item:hover .timeline-marker {
+    background: white;
+    color: #4a86b0;
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255,255,255,0.4);
+}
+
+/* --- Kartu Konten (Glassmorphism) --- */
+.timeline-content {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* Segitiga kecil penunjuk ke kiri */
+.timeline-content::before {
+    content: '';
+    position: absolute;
+    left: -10px;
+    top: 12px;
+    width: 0; 
+    height: 0; 
+    border-top: 10px solid transparent;
+    border-bottom: 10px solid transparent;
+    border-right: 10px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Efek Hover Kartu */
+.timeline-item:hover .timeline-content {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px); /* Geser sedikit ke kanan */
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+/* --- Detail Text --- */
+.time-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.timeline-date {
+    font-size: 12px;
+    font-weight: 700;
+    background: rgba(0,0,0,0.3);
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #81d4fa;
+}
+
+.work-type {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.7;
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+.job-title {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    color: white;
+}
+
+.company-name {
+    font-size: 15px;
+    font-weight: 600;
+    color: #dbeeff;
+    margin-bottom: 12px;
+    font-style: italic;
+}
+
+.job-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.9;
+    margin: 0;
+}
+
+/* =========================================
+   UPDATE: EDUCATION CARD (MODERN TIMELINE LOOK)
+   ========================================= */
+
+/* Grid: Pastikan 1 Kolom ke Bawah */
+.education-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* 1 Kolom Full */
+    gap: 30px; /* Jarak antar kartu */
+    margin-bottom: 40px;
+}
+
+/* Kartu Utama */
+.edu-card {
+    background: rgba(255, 255, 255, 0.05); /* Lebih transparan agar elegan */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 0; /* Reset padding karena kita atur di dalam */
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    
+    /* Garis Aksen Kiri (Efek Timeline) */
+    border-left: 5px solid #4a86b0; 
+}
+
+/* Efek Hover: Kartu Naik & Bersinar */
+.edu-card:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    border-left-color: #fff; /* Garis kiri berubah putih saat hover */
+}
+
+/* Badge Tahun (Pojok Kanan Atas) */
+.edu-year-badge {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: rgba(255,255,255,0.1);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #81d4fa;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Bagian Isi Kartu */
+.edu-body {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    padding: 25px;
+    padding-top: 35px; /* Memberi ruang agar tidak nabrak badge tahun */
+}
+
+/* Icon Bulat */
+.edu-icon {
+    flex-shrink: 0;
+    width: 55px;
+    height: 55px;
+    background: linear-gradient(135deg, #ffffff, #e0e0e0);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #4a86b0;
+    font-size: 24px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Detail Teks */
+.edu-details {
+    display: flex;
+    flex-direction: column;
+}
+
+.edu-school {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+.edu-degree {
+    font-size: 14px;
+    color: #81d4fa; /* Biru muda terang */
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.edu-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    opacity: 0.85;
+    color: #e0e0e0;
+}
+
+/* Responsive Mobile */
+@media (max-width: 768px) {
+    .edu-body {
+        flex-direction: column; /* Icon di atas, teks di bawah */
+    }
+    .edu-year-badge {
+        position: relative;
+        top: auto; right: auto;
+        display: inline-block;
+        margin: 20px 0 0 20px;
+        margin-bottom: -20px;
+    }
+}
+
+/* =========================================
+   UPDATE: STYLE SKILLS (GRADIENT GLOW)
+   ========================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 50px;
+}
+@media (min-width: 768px) {
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* Judul Kategori */
+.category-title {
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    margin-bottom: 25px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: #dbeeff;
+}
+
+/* --- PROGRESS BAR KEREN --- */
+.skill-bar-item {
+    margin-bottom: 25px;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.skill-percent {
+    color: #81d4fa; /* Warna teks persen biru muda */
+}
+
+/* Container Bar (Background Gelap) */
+.progress-bg {
+    width: 100%;
+    height: 10px; /* Sedikit lebih tebal */
+    background-color: rgba(0, 0, 0, 0.3); /* Lebih gelap agar kontras */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.3); /* Efek kedalaman */
+}
+
+/* Isi Bar (Warna Warni & Glow) */
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+    width: 0;
+    /* Animasi memanjang saat load */
+    animation: slideInBar 1.5s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+    
+    /* Efek kilau (Glow) */
+    box-shadow: 0 0 10px rgba(255, 255, 255, 0.3);
+    position: relative;
+}
+
+/* Variasi Warna Gradasi untuk Tiap Bar */
+.gradient-1 { background: linear-gradient(90deg, #00c6ff, #0072ff); } /* Biru Langit */
+.gradient-2 { background: linear-gradient(90deg, #f8b500, #fceabb); } /* Emas */
+.gradient-3 { background: linear-gradient(90deg, #00f260, #0575e6); } /* Hijau ke Biru */
+.gradient-4 { background: linear-gradient(90deg, #da22ff, #9733ee); } /* Ungu */
+
+@keyframes slideInBar {
+    from { width: 0; }
+}
+
+/* --- TAGS / CHIPS (GLASS EFFECT) --- */
+.tags-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.skill-tag {
+    /* Efek Kaca */
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 8px 16px;
+    border-radius: 50px; /* Lonjong bulat */
+    font-size: 13px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: default;
+    color: #e0e0e0;
+}
+
+/* Hover Efek pada Tag */
+.skill-tag:hover {
+    background: white;
+    color: #4a86b0; /* Teks berubah biru saat hover */
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-color: white;
+}
+
+/* Variasi Tag Outline (Soft Skills) */
+.skill-tag.outline {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.4);
+    color: rgba(255,255,255,0.8);
+}
+
+.skill-tag.outline:hover {
+    background: white;
+    color: #4a86b0;
+    border-color: white;
+}
+
+/* =========================================
+   UPDATE: STYLE PORTFOLIO (PREMIUM LOOK)
+   ========================================= */
+
+/* Label Section (Judul Kecil per Kategori) */
+.section-label {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    opacity: 0.9;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Grid Layout */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+/* Pembungkus Item (Card) */
+.gallery-item {
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden; /* Wajib hidden agar zoom gambar tidak keluar */
+    aspect-ratio: 4 / 3; /* Rasio kotak landscape */
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Gambar Utama */
+.gallery-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Efek Zoom Gambar saat Hover */
+.gallery-item:hover img {
+    transform: scale(1.12); /* Zoom sedikit lebih besar */
+}
+
+/* --- OVERLAY GELAP & KONTEN --- */
+.gallery-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    
+    /* Gradient Gelap dari bawah */
+    background: linear-gradient(to top, rgba(0,0,0,0.85) 10%, rgba(0,0,0,0.3) 50%, transparent 100%);
+    
+    /* Layout Konten Overlay */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end; /* Teks di bawah */
+    padding: 20px;
+    
+    /* State Awal: Tersembunyi */
+    opacity: 0;
+    transition: all 0.4s ease;
+    backdrop-filter: blur(2px); /* Efek blur sedikit */
+}
+
+/* Saat Hover: Overlay Muncul */
+.gallery-item:hover .gallery-overlay {
+    opacity: 1;
+}
+
+/* Teks Judul & Tag */
+.overlay-text {
+    transform: translateY(20px); /* Turun sedikit */
+    transition: transform 0.4s ease;
+}
+
+/* Saat Hover: Teks Naik */
+.gallery-item:hover .overlay-text {
+    transform: translateY(0);
+}
+
+/* Judul Item */
+.overlay-text h4 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0;
+    color: white;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Tag Kategori Kecil */
+.cat-tag {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    font-weight: 700;
+    background: #4a86b0; /* Biru sesuai tema */
+    color: white;
+    padding: 3px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+/* Icon Panah/View di Pojok Kanan Atas */
+.overlay-icon {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    width: 35px;
+    height: 35px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 16px;
+    
+    /* Awalnya agak ke atas dan hilang */
+    transform: translateY(-10px) rotate(-45deg);
+    opacity: 0;
+    transition: all 0.4s ease 0.1s; /* Delay sedikit */
+}
+
+/* Saat Hover: Icon Muncul */
+.gallery-item:hover .overlay-icon {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+    background: white;
+    color: #4a86b0; /* Icon berubah biru */
+}
+/* =========================================
+   STYLE POPUP GAMBAR (LIGHTBOX)
+   ========================================= */
+
+/* Latar Belakang Hitam Transparan */
+.image-modal {
+    display: none; /* Tersembunyi secara default */
+    position: fixed; 
+    z-index: 10000; /* Paling depan di atas navbar */
+    padding-top: 50px; 
+    left: 0;
+    top: 0;
+    width: 100%; 
+    height: 100%; 
+    overflow: auto; 
+    background-color: rgba(0,0,0,0.9); /* Hitam pekat 90% */
+    backdrop-filter: blur(5px);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+/* Gambar yang Diperbesar */
+.modal-content {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 900px; /* Batas maksimal lebar */
+    max-height: 80vh; /* Batas maksimal tinggi */
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+/* Caption di Bawah Gambar */
+#captionText {
+    margin: auto;
+    display: block;
+    width: 80%;
+    max-width: 700px;
+    text-align: center;
+    color: #ccc;
+    padding: 10px 0;
+    height: 150px;
+    font-size: 18px;
+    font-weight: 500;
+}
+
+/* Tombol Close (X) */
+.close-btn {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #f1f1f1;
+    font-size: 40px;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+    z-index: 10001;
+}
+
+.close-btn:hover,
+.close-btn:focus {
+    color: #4a86b0; /* Biru tema */
+    text-decoration: none;
+    cursor: pointer;
+}
+
+/* Animasi Saat Muncul */
+.image-modal.show {
+    display: block;
+    opacity: 1;
+}
+
+.image-modal.show .modal-content {
+    transform: scale(1);
+}
+
+/* Responsif Mobile */
+@media (max-width: 768px) {
+    .modal-content {
+        width: 95%;
+    }
+}
+
+/* =========================================
+   UPDATE: STYLE KHUSUS CONTACT (LEBIH RAPI)
+   ========================================= */
+
+/* Grid Utama */
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr; /* Default Mobile */
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+/* Responsive Tablet/Desktop */
+@media (min-width: 768px) {
+    .contact-grid {
+        grid-template-columns: 1fr 1fr; /* Menjadi 2 kolom */
+        align-items: start;
+    }
+}
+
+/* --- ITEM KONTAK --- */
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+    background: rgba(255,255,255,0.05); /* Latar tipis agar rapi */
+    padding: 10px;
+    border-radius: 10px;
+    transition: 0.3s;
+}
+
+.contact-item:hover {
+    background: rgba(255,255,255,0.1);
+    transform: translateX(5px);
+}
+
+.icon-box {
+    width: 45px;
+    height: 45px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 20px;
+    flex-shrink: 0;
+}
+
+.info-text h4 {
+    font-size: 12px;
+    opacity: 0.7;
+    margin-bottom: 2px;
+    font-weight: 400;
+    text-transform: uppercase;
+}
+
+.info-text p {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0;
+}
+
+/* --- SOCIAL MEDIA --- */
+.social-section {
+    margin-top: 30px;
+}
+
+.social-title {
+    font-size: 14px;
+    margin-bottom: 15px;
+    opacity: 0.9;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.social-links {
+    display: flex;
+    gap: 12px;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: white;
+    color: #4a86b0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-btn:hover {
+    transform: translateY(-5px);
+    background: #333;
+    color: white;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* --- FORM AREA --- */
+.contact-form-area {
+    background: rgba(255,255,255,0.1); /* Glass effect */
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    margin-bottom: 5px;
+    opacity: 0.8;
+    font-weight: 600;
+}
+
+.form-group input, 
+.form-group textarea {
+    width: 100%;
+    background: rgba(0,0,0,0.2);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 12px;
+    color: white;
+    border-radius: 8px;
+    outline: none;
+    font-family: inherit;
+    transition: 0.3s;
+}
+
+.form-group input:focus, 
+.form-group textarea:focus {
+    background: rgba(0,0,0,0.4);
+    border-color: rgba(255,255,255,0.5);
+}
+
+.form-group input::placeholder, 
+.form-group textarea::placeholder {
+    color: rgba(255,255,255,0.3);
+    font-size: 13px;
+}
+
+.send-btn {
+    width: 100%;
+    padding: 12px;
+    background: white;
+    color: #4a86b0;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    background: #222;
+    color: white;
+}
+
+
+/* =========================================
+   RESPONSIVE MOBILE
+   ========================================= */
+
+@media (max-width: 768px) {
+    .card-container {
+        flex-direction: column;
+        height: auto;
+    }
+    .content-image-area {
+        height: 350px;
+    }
+    .navigation-controls {
+        flex-wrap: wrap;
+    }
+    
+    /* FIX: Ruang kosong bawah agar tidak tertutup navbar melayang */
+    .scrollable-content {
+        padding-bottom: 120px !important; 
+    }
+}
